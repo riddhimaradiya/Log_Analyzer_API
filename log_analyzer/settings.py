@@ -129,3 +129,4 @@ MAILERS = {
 }
 
 MEDIA_ROOT = BASE_DIR / "uploads"
+UPLOAD_DIR = BASE_DIR / "uploads"

@@ -86,8 +86,15 @@ def get_level_counts(file_path):
             counts[level] += 1
             total += 1
 
+    sorted_counts = dict(
+        sorted(
+            counts.items(),
+            key=lambda item: item[1],
+            reverse=True
+        )
+    )
     return{
-        "counts" : counts,
+        "counts" : sorted_counts,
         "total" : total 
     }
 
@@ -121,6 +128,13 @@ def get_services(file_path):
             "error_count":data["error_count"],
             "avg_duration_ms" : round(average, 2)
         })
+
+    result.sort(
+        key=lambda item: item["count"],
+
+        reverse=True
+    )
+    
     return result
 
 def get_top_users(file_path, limit):
@@ -243,7 +257,7 @@ def get_hourly_stats(file_path):
                 "%Y-%m-%d %H:%M:%S"
             )
             hour = timestamp.replace(minute=0,second=0)
-            hour_key = hour.strftime("%y-%m_%d %H:%M")
+            hour_key = hour.strftime("%Y-%m-%d %H:%M")
             if hour_key not in hours:
                 hours[hour_key] = 0
             hours[hour_key] +=1
